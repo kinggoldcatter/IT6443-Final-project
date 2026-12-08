@@ -1,0 +1,9 @@
+-- Your SQL goes here
+CREATE TABLE tiles (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    item INTEGER NOT NULL,
+    biome INTEGER NOT NULL,
+    x_pos INTEGER NOT NULL,
+    y_pos INTEGER NOT NULL
+    )
+  

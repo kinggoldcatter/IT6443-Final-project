@@ -1,0 +1,11 @@
+[package]
+name = "project"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.20.1"
+bevy_ecs_tilemap = "0.20.0"
+diesel = { version = "2.4.1", features = ["returning_clauses_for_sqlite_3_35", "sqlite"] }
+dotenvy = "0.15.7"
+rand = "0.10.4"
