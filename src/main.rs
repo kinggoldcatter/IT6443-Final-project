@@ -193,39 +193,40 @@ fn load_save(
     }
 }
 
-fn tick_simulation(
-    mut tilemap_query: Query<(&TileStorage, &TilemapSize)>,
-    mut tile_query: Query<(&TilePos, &Item)>,
-    mut tile_quary2: Query<&mut TileTextureIndex>,
-) {
-    // print!("tick");
-    // print!("{:?}", tile_query);
+// fn tick_simulation(
+//     mut tilemap_query: Query<(&TileStorage, &TilemapSize)>,
+//     mut tile_query: Query<(&TilePos, &Item)>,
+//     mut tile_quary2: Query<&mut TileTextureIndex>,
+// ) {
+//     // print!("tick");
+//     // print!("{:?}", tile_query);
 
-    for tilemap in tilemap_query.iter() {
-        for (tile_pos, item) in tile_query.iter_mut() {
-            let neighboring_entities =
-                Neighbors::get_square_neighboring_positions(tile_pos, tilemap.1, true)
-                    .entities(tilemap.0);
+//     for tilemap in tilemap_query.iter() {
+//         for (tile_pos, item) in tile_query.iter_mut() {
+//             let neighboring_entities =
+//                 Neighbors::get_square_neighboring_positions(tile_pos, tilemap.1, true)
+//                     .entities(tilemap.0);
 
-            let target_color = match item.0 {
-                ItemPresent::None => panic!("this should not happen"),
-                ItemPresent::Green => 0,
-                ItemPresent::Blue => 1,
-                ItemPresent::Forest => 2,
-                ItemPresent::Gray => 3,
-                ItemPresent::White => 4,
-                ItemPresent::Black => 5,
-            };
-            for neighbor_entity in neighboring_entities.iter() {
-                if let Ok(mut tile_texture) = tile_quary2.get_mut(*neighbor_entity) {
-                    tile_texture.0 = target_color as u32;
-                }
-            }
-        }
-    }
-}
+//             let target_color = match item.0 {
+//                 ItemPresent::None => panic!("this should not happen"),
+//                 ItemPresent::Green => 0,
+//                 ItemPresent::Blue => 1,
+//                 ItemPresent::Forest => 2,
+//                 ItemPresent::Gray => 3,
+//                 ItemPresent::White => 4,
+//                 ItemPresent::Black => 5,
+//             };
+//             for neighbor_entity in neighboring_entities.iter() {
+//                 if let Ok(mut tile_texture) = tile_quary2.get_mut(*neighbor_entity) {
+//                     tile_texture.0 = target_color as u32;
+//                 }
+//             }
+//         }
+//     }
+// }
 
 fn quit_save_system(
+    mut commands: Commands,
     input: Res<ButtonInput<KeyCode>>,
     tiles: Query<(&mut TileTextureIndex, &TilePos, &Item, Entity)>,
 ) {
@@ -264,6 +265,7 @@ fn quit_save_system(
                 .get_result(&mut connection)
                 .expect("Error saving new post");
         }
+        commands.write_message(AppExit::error());
     }
 }
 
@@ -285,7 +287,7 @@ fn main() {
         .add_systems(Startup, (startup, load_save).chain())
         .add_systems(Update, helpers::camera::movement)
         .add_systems(Update, quit_save_system)
-        .add_systems(Update, tick_simulation)
+        // .add_systems(Update, tick_simulation)
         // .add_systems(Update, update_map)
         .run();
 }
